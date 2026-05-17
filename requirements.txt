@@ -1,0 +1,6 @@
+Flask
+langchain
+langchain-google-genai
+langchain
+langchain_community
+flask

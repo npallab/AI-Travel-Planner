@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyagr — AI Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Animated ocean background -->
+  <div class="ocean-bg">
+    <div class="sun"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="wave-wrap">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+    <div class="sand"></div>
+    <div class="palm palm-left">🌴</div>
+    <div class="palm palm-right">🌴</div>
+    <div class="seagull">🕊</div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span>🐚</span>
+      <span class="logo-text">Voyagr</span>
+      <span>🌊</span>
+    </div>
+    <p class="tagline">Your AI-powered beach escape planner</p>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Form -->
+    <section id="formSection">
+      <div class="form-card">
+        <div class="card-emojis">🏖️ ✈️ 🐠 🌺 🦀 🐬 🌅</div>
+        <h1 class="form-title">Where's your paradise?</h1>
+        <p class="form-subtitle">Tell us your dream — we'll pack the sunscreen.</p>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label>🌍 Destination</label>
+            <input type="text" id="place" placeholder="Maldives, Goa, Bali, Phuket..." />
+          </div>
+          <div class="field">
+            <label>🗓 Days</label>
+            <input type="number" id="days" placeholder="5" min="1" max="30"/>
+          </div>
+          <div class="field">
+            <label>🎭 Vibe</label>
+            <select id="theme">
+              <option value="">Pick your vibe...</option>
+              <option value="Family">👨‍👩‍👧 Family</option>
+              <option value="Romantic">💑 Romantic</option>
+              <option value="Solo">🧳 Solo</option>
+              <option value="Adventure">🤿 Adventure</option>
+              <option value="Luxury">💎 Luxury</option>
+              <option value="Budget">🎒 Budget</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>💰 Budget</label>
+            <input type="text" id="price_range" placeholder="e.g. Under 3 Lakhs"/>
+          </div>
+          <div class="field">
+            <label>💱 Currency</label>
+            <select id="currency">
+              <option value="INR">INR — ₹ Rupee</option>
+              <option value="USD">USD — $ Dollar</option>
+              <option value="EUR">EUR — € Euro</option>
+              <option value="GBP">GBP — £ Pound</option>
+              <option value="AED">AED — د.إ Dirham</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-generate" id="generateBtn" onclick="generateItinerary()">
+          🌊 Plan My Escape
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section class="hidden" id="loadingSection">
+      <div class="loader-card">
+        <div class="boat">⛵</div>
+        <p class="loader-title">Setting sail for your paradise...</p>
+        <p class="loader-sub" id="loaderMsg">Scanning the horizon</p>
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="hidden" id="resultSection">
+      <div class="result-header">
+        <div class="result-badge">🌺 Your Itinerary Is Ready</div>
+        <h2 class="result-title" id="tripName"></h2>
+        <div class="result-meta">
+          <span class="meta-tag" id="metaPriceRange"></span>
+          <span class="meta-tag" id="metaTheme"></span>
+          <span class="meta-tag" id="metaDays"></span>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-label">🐚 Trip Overview</div>
+        <p id="tripDescription"></p>
+      </div>
+
+      <h3 class="hotels-title">🏨 Where You'll Stay</h3>
+      <div class="hotels-grid" id="hotelsGrid"></div>
+
+      <button class="btn-reset" onclick="resetForm()">🌊 Plan Another Trip</button>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
